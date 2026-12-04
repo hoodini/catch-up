@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catch Up - what changed for you</title>
+<style>
+:root{--bg:#f6f3ec;--ink:#17141f;--mut:#6b6577;--card:#fff;--acc:#6d28d9;--yel:#ffd400;--line:#e4dfd3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+header{padding:32px 16px 16px;max-width:1000px;margin:auto}
+h1{font:800 44px/1 Anton,Impact,sans-serif;margin:0 0 8px;letter-spacing:.5px}
+h1 span{background:var(--yel);padding:0 8px}
+p.sub{color:var(--mut);margin:0 0 20px;max-width:60ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button,select{font:inherit;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;cursor:pointer}
+button.on{background:var(--ink);color:#fff}
+main{max-width:1000px;margin:auto;padding:0 16px 48px}
+.count{color:var(--mut);margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.card h3{margin:0 0 6px;font-size:18px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px}
+.ga{background:#d1fae5;color:#065f46}.pv{background:#fef3c7;color:#92400e}.an{background:#e5e7eb;color:#374151}
+.why{color:var(--acc);font-weight:600;font-size:14px;margin:6px 0}
+.card p{margin:6px 0;color:#3b3646;font-size:14px}
+.card a{color:var(--acc);font-size:14px}
+.score{float:right;font-weight:800;color:var(--acc)}
+h2{font:800 28px/1.1 Anton,Impact,sans-serif;margin:40px 0 12px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.node{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;min-width:130px}
+.node b{display:block}.node small{color:var(--mut)}
+.node.plan{border-style:dashed}
+.arr{font-weight:800;color:var(--acc)}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+<h1>CATCH <span>UP</span></h1>
+<p class="sub">Big tech events ship hundreds of announcements. Tell us what you do, and see only what changed for you.</p>
+<div class="row"><select id="event"></select></div>
+<div class="row" id="roles"></div>
+</header>
+<main>
+<div class="count" id="count"></div>
+<div id="list"></div>
+
+<h2>HOW IT WORKS</h2>
+<div class="flow">
+<div class="node"><b>Event feed</b><small>RSS or any link</small></div><span class="arr">-></span>
+<div class="node"><b>AWS Lambda</b><small>collect + clean</small></div><span class="arr">-></span>
+<div class="node"><b>Amazon Bedrock</b><small>problem / old / new + role scores</small></div><span class="arr">-></span>
+<div class="node"><b>DynamoDB</b><small>one item per announcement</small></div><span class="arr">-></span>
+<div class="node"><b>AWS Amplify</b><small>this page</small></div><span class="arr">-></span>
+<div class="node plan"><b>Bedrock</b><small>post drafts (next)</small></div><span class="arr">-></span>
+<div class="node plan"><b>Graph</b><small>relations + recommend (roadmap)</small></div>
+</div>
+<p class="note">Status: this page runs on the real feed with keyword-based role matching in the browser. The Lambda + Bedrock mapper is in <code>lambda/handler.py</code> and is not deployed yet. Dashed boxes are planned.</p>
+</main>
+<script src="items.js"></script>
+<script>
+const ROLES={
+ "Web app builder":["amplify","lambda","api gateway","cloudfront","aurora","dynamodb","cognito","postgres","appsync","app runner","fargate","frontend","serverless","s3 "],
+ "AI engineer":["bedrock","sagemaker","nova","model","agent","inference","kiro"," ai ","llm","genai","generative"],
+ "Data engineer":["redshift","glue","athena","emr","kinesis","opensearch","aurora","rds","iceberg","database","analytics","s3 tables"],
+ "Platform / DevOps":["eks","ecs","ec2","cloudformation","cdk","cloudwatch","ops agent","vpc","cloud wan","systems manager","graviton","kubernetes","observability"],
+ "Security":["iam","guardduty","security hub","kms","waf","inspector","policy","compliance","encryption","identity","threat"],
+ "Founder / CTO":["cost","price","pricing","savings","finops","free tier","generally available","risk"]
+};
+const WHY={
+ "Web app builder":"Touches the services web apps are built on",
+ "AI engineer":"Changes how you build with models and agents",
+ "Data engineer":"Affects your data stores and pipelines",
+ "Platform / DevOps":"Changes how you run and observe infrastructure",
+ "Security":"Affects access, policy or threat response",
+ "Founder / CTO":"Affects cost, risk or what you can ship today"
+};
+let role=Object.keys(ROLES)[0];
+const ev=document.getElementById('event');
+Object.keys(window.EVENTS).forEach(e=>ev.add(new Option(e,e)));
+ev.add(new Option('GitHub Universe (next)','',false,false)); ev.options[ev.options.length-1].disabled=true;
+function status(t){t=t.toLowerCase();if(t.includes('preview'))return['Preview','pv'];if(t.includes('generally available')||t.includes('now available')||t.includes('now supports'))return['Available now','ga'];return['Announced','an'];}
+function score(it,r){const t=(' '+it.title+' '+it.text+' ').toLowerCase();let hits=[];ROLES[r].forEach(k=>{if(t.includes(k))hits.push(k.trim())});const inTitle=ROLES[r].filter(k=>it.title.toLowerCase().includes(k.trim())).length;return{n:hits.length+inTitle*2,hits};}
+function draw(){
+ const rb=document.getElementById('roles');rb.innerHTML='';
+ Object.keys(ROLES).forEach(r=>{const b=document.createElement('button');b.textContent=r;if(r===role)b.className='on';b.onclick=()=>{role=r;draw()};rb.appendChild(b)});
+ const all=window.EVENTS[ev.value]||[];
+ const rel=all.map(it=>({it,s:score(it,role)})).filter(x=>x.s.n>0).sort((a,b)=>b.s.n-a.s.n);
+ document.getElementById('count').textContent=rel.length+' of '+all.length+' announcements matter to a '+role.toLowerCase();
+ const list=document.getElementById('list');list.innerHTML='';
+ rel.forEach(({it,s})=>{const [st,cl]=status(it.title+' '+it.text);const d=document.createElement('div');d.className='card';
+  d.innerHTML='<span class="score">'+s.n+'</span><span class="tag '+cl+'">'+st+'</span><span class="tag an">'+it.date+'</span><h3></h3><div class="why"></div><p></p><a target="_blank" rel="noopener">Source</a>';
+  d.querySelector('h3').textContent=it.title;d.querySelector('.why').textContent=WHY[role]+': '+[...new Set(s.hits)].join(', ');
+  d.querySelector('p').textContent=it.text;d.querySelector('a').href=it.link;list.appendChild(d)});
+}
+ev.onchange=draw;draw();
+</script>
+</body>
+</html>
