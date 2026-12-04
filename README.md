@@ -1,5 +1,7 @@
 # Catch Up
 
+![Catch Up cover](cover.jpg)
+
 **Tell it what you do. See only what changed for you.**
 
 ![Web app builder map](screenshots/role-0.png)
