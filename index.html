@@ -5,44 +5,55 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Catch Up - what changed for you</title>
 <style>
-:root{--bg:#f6f3ec;--ink:#17141f;--mut:#6b6577;--card:#fff;--acc:#6d28d9;--yel:#ffd400;--line:#e4dfd3}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-header{padding:32px 16px 16px;max-width:1000px;margin:auto}
-h1{font:800 44px/1 Anton,Impact,sans-serif;margin:0 0 8px;letter-spacing:.5px}
-h1 span{background:var(--yel);padding:0 8px}
-p.sub{color:var(--mut);margin:0 0 20px;max-width:60ch}
+:root{--bg:#07040f;--ink:#f4efff;--mut:#9d93b8;--pur:#a855f7;--pink:#ff3df0;--cy:#22e3ff;--yel:#ffe600;--gr:#39ff9c;--am:#ffb020;--line:#2a1f45}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% 0,#1a0b3a 0,var(--bg) 60%);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+header,main{max-width:1200px;margin:auto;padding:0 16px}
+header{padding-top:28px}
+h1{font:800 54px/1 Anton,Impact,sans-serif;margin:0 0 6px;letter-spacing:1px;text-shadow:0 0 18px var(--pur),0 0 40px rgba(168,85,247,.6)}
+h1 span{color:var(--yel);text-shadow:0 0 18px var(--yel)}
+p.sub{color:var(--mut);margin:0 0 16px;max-width:62ch}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-button,select{font:inherit;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;cursor:pointer}
-button.on{background:var(--ink);color:#fff}
-main{max-width:1000px;margin:auto;padding:0 16px 48px}
-.count{color:var(--mut);margin:12px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
-.card h3{margin:0 0 6px;font-size:18px}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px}
-.ga{background:#d1fae5;color:#065f46}.pv{background:#fef3c7;color:#92400e}.an{background:#e5e7eb;color:#374151}
-.why{color:var(--acc);font-weight:600;font-size:14px;margin:6px 0}
-.card p{margin:6px 0;color:#3b3646;font-size:14px}
-.card a{color:var(--acc);font-size:14px}
-.score{float:right;font-weight:800;color:var(--acc)}
-h2{font:800 28px/1.1 Anton,Impact,sans-serif;margin:40px 0 12px}
+button,select{font:inherit;color:var(--ink);padding:8px 14px;border-radius:999px;border:1.5px solid var(--pur);background:rgba(168,85,247,.08);cursor:pointer}
+button.on{background:var(--pur);color:#fff;box-shadow:0 0 18px var(--pur)}
+select option{color:#111}
+.stage{position:relative;margin-top:12px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(10,5,24,.7);box-shadow:0 0 40px rgba(168,85,247,.25) inset}
+canvas{display:block;width:100%;height:600px}
+.hud{position:absolute;left:16px;top:12px;font:800 22px Anton,Impact,sans-serif;letter-spacing:.5px;color:var(--cy);text-shadow:0 0 12px var(--cy)}
+.hud small{display:block;font:500 12px Inter,system-ui,sans-serif;color:var(--mut);text-shadow:none}
+.legend{position:absolute;right:16px;top:12px;font-size:12px;color:var(--mut);text-align:right}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 10px}
+#panel{position:absolute;left:16px;right:16px;bottom:12px;background:rgba(7,4,15,.88);border:1px solid var(--pur);border-radius:12px;padding:12px 14px;display:none;box-shadow:0 0 24px rgba(168,85,247,.4)}
+#panel h3{margin:0 0 4px;font-size:16px}#panel p{margin:4px 0;font-size:13px;color:#cfc6e6}#panel a{color:var(--cy);font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;border:1px solid currentColor}
+.ga{color:var(--gr)}.pv{color:var(--am)}.an{color:var(--pink)}.dt{color:var(--mut)}
+h2{font:800 28px/1.1 Anton,Impact,sans-serif;margin:36px 0 12px;color:var(--cy);text-shadow:0 0 12px var(--cy)}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.node{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;min-width:130px}
+.node{background:rgba(168,85,247,.08);border:1.5px solid var(--pur);border-radius:12px;padding:10px 12px;min-width:130px;box-shadow:0 0 14px rgba(168,85,247,.3)}
 .node b{display:block}.node small{color:var(--mut)}
-.node.plan{border-style:dashed}
-.arr{font-weight:800;color:var(--acc)}
+.node.plan{border-style:dashed;box-shadow:none;opacity:.75}
+.arr{font-weight:800;color:var(--yel);text-shadow:0 0 8px var(--yel)}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
+.card{background:rgba(168,85,247,.06);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.card h3{margin:6px 0;font-size:17px}.card p{margin:6px 0;color:#cfc6e6;font-size:14px}.card a{color:var(--cy);font-size:14px}
+.why{color:var(--yel);font-weight:600;font-size:13px}
+main{padding-bottom:60px}
 </style>
 </head>
 <body>
 <header>
 <h1>CATCH <span>UP</span></h1>
-<p class="sub">Big tech events ship hundreds of announcements. Tell us what you do, and see only what changed for you.</p>
+<p class="sub">Big tech events ship hundreds of announcements. Pick what you do and watch your own map of the event build itself.</p>
 <div class="row"><select id="event"></select></div>
 <div class="row" id="roles"></div>
 </header>
 <main>
-<div class="count" id="count"></div>
-<div id="list"></div>
+<div class="stage">
+<canvas id="g"></canvas>
+<div class="hud"><span id="hud">0</span><small id="hud2"></small></div>
+<div class="legend"><i style="background:var(--yel)"></i>you<i style="background:var(--cy)"></i>tech<i style="background:var(--gr)"></i>available<i style="background:var(--am)"></i>preview<i style="background:var(--pink)"></i>announced</div>
+<div id="panel"><span class="tag" id="pst"></span><span class="tag dt" id="pdt"></span><h3 id="pt"></h3><p id="pp"></p><a id="pa" target="_blank" rel="noopener">Source</a></div>
+</div>
 
 <h2>HOW IT WORKS</h2>
 <div class="flow">
@@ -52,47 +63,82 @@ h2{font:800 28px/1.1 Anton,Impact,sans-serif;margin:40px 0 12px}
 <div class="node"><b>DynamoDB</b><small>one item per announcement</small></div><span class="arr">-></span>
 <div class="node"><b>AWS Amplify</b><small>this page</small></div><span class="arr">-></span>
 <div class="node plan"><b>Bedrock</b><small>post drafts (next)</small></div><span class="arr">-></span>
-<div class="node plan"><b>Graph</b><small>relations + recommend (roadmap)</small></div>
+<div class="node plan"><b>Graph store</b><small>learned relations (roadmap)</small></div>
 </div>
 <p class="note">Status: this page runs on the real feed with keyword-based role matching in the browser. The Lambda + Bedrock mapper is in <code>lambda/handler.py</code> and is not deployed yet. Dashed boxes are planned.</p>
+
+<h2>YOUR LIST</h2>
+<div id="list"></div>
 </main>
 <script src="items.js"></script>
 <script>
 const ROLES={
- "Web app builder":["amplify","lambda","api gateway","cloudfront","aurora","dynamodb","cognito","postgres","appsync","app runner","fargate","frontend","serverless","s3 "],
- "AI engineer":["bedrock","sagemaker","nova","model","agent","inference","kiro"," ai ","llm","genai","generative"],
+ "Web app builder":["amplify","lambda","api gateway","cloudfront","aurora","dynamodb","cognito","postgres","appsync","app runner","fargate","frontend","serverless"],
+ "AI engineer":["bedrock","sagemaker","nova","inference","kiro","llm","generative ai","agentcore","foundation model","ops agent"],
  "Data engineer":["redshift","glue","athena","emr","kinesis","opensearch","aurora","rds","iceberg","database","analytics","s3 tables"],
  "Platform / DevOps":["eks","ecs","ec2","cloudformation","cdk","cloudwatch","ops agent","vpc","cloud wan","systems manager","graviton","kubernetes","observability"],
  "Security":["iam","guardduty","security hub","kms","waf","inspector","policy","compliance","encryption","identity","threat"],
- "Founder / CTO":["cost","price","pricing","savings","finops","free tier","generally available","risk"]
+ "Founder / CTO":["cost","pricing","savings","finops","free tier","generally available","risk"]
 };
-const WHY={
- "Web app builder":"Touches the services web apps are built on",
- "AI engineer":"Changes how you build with models and agents",
- "Data engineer":"Affects your data stores and pipelines",
- "Platform / DevOps":"Changes how you run and observe infrastructure",
- "Security":"Affects access, policy or threat response",
- "Founder / CTO":"Affects cost, risk or what you can ship today"
-};
+const COL={you:'#ffe600',tech:'#22e3ff',ga:'#39ff9c',pv:'#ffb020',an:'#ff3df0'};
 let role=Object.keys(ROLES)[0];
+const hm=location.hash.match(/role=(\d)/);if(hm)role=Object.keys(ROLES)[+hm[1]]||role;
 const ev=document.getElementById('event');
 Object.keys(window.EVENTS).forEach(e=>ev.add(new Option(e,e)));
-ev.add(new Option('GitHub Universe (next)','',false,false)); ev.options[ev.options.length-1].disabled=true;
+const gh=new Option('GitHub Universe (next)','');gh.disabled=true;ev.add(gh);
 function status(t){t=t.toLowerCase();if(t.includes('preview'))return['Preview','pv'];if(t.includes('generally available')||t.includes('now available')||t.includes('now supports'))return['Available now','ga'];return['Announced','an'];}
-function score(it,r){const t=(' '+it.title+' '+it.text+' ').toLowerCase();let hits=[];ROLES[r].forEach(k=>{if(t.includes(k))hits.push(k.trim())});const inTitle=ROLES[r].filter(k=>it.title.toLowerCase().includes(k.trim())).length;return{n:hits.length+inTitle*2,hits};}
-function draw(){
- const rb=document.getElementById('roles');rb.innerHTML='';
- Object.keys(ROLES).forEach(r=>{const b=document.createElement('button');b.textContent=r;if(r===role)b.className='on';b.onclick=()=>{role=r;draw()};rb.appendChild(b)});
- const all=window.EVENTS[ev.value]||[];
- const rel=all.map(it=>({it,s:score(it,role)})).filter(x=>x.s.n>0).sort((a,b)=>b.s.n-a.s.n);
- document.getElementById('count').textContent=rel.length+' of '+all.length+' announcements matter to a '+role.toLowerCase();
- const list=document.getElementById('list');list.innerHTML='';
- rel.forEach(({it,s})=>{const [st,cl]=status(it.title+' '+it.text);const d=document.createElement('div');d.className='card';
-  d.innerHTML='<span class="score">'+s.n+'</span><span class="tag '+cl+'">'+st+'</span><span class="tag an">'+it.date+'</span><h3></h3><div class="why"></div><p></p><a target="_blank" rel="noopener">Source</a>';
-  d.querySelector('h3').textContent=it.title;d.querySelector('.why').textContent=WHY[role]+': '+[...new Set(s.hits)].join(', ');
-  d.querySelector('p').textContent=it.text;d.querySelector('a').href=it.link;list.appendChild(d)});
+function score(it,r){const t=(' '+it.title+' '+it.text+' ').toLowerCase(),tt=it.title.toLowerCase();let hits=[],n=0;ROLES[r].forEach(k=>{if(t.includes(k)){hits.push(k);n+=tt.includes(k)?3:1}});return{n,hits};}
+
+const C=document.getElementById('g'),x=C.getContext('2d');let W=0,H=0;const D=window.devicePixelRatio||1;
+function size(){W=C.clientWidth;H=C.clientHeight;C.width=W*D;C.height=H*D;x.setTransform(D,0,0,D,0,0)}
+let nodes=[],edges=[],queue=[],byId={},hover=null,lastSpawn=0,annShown=0,total=0,allN=0;
+function build(){
+ size();nodes=[];edges=[];queue=[];byId={};hover=null;annShown=0;document.getElementById('panel').style.display='none';
+ const all=window.EVENTS[ev.value]||[];allN=all.length;
+ const rel=all.map(it=>({it,s:score(it,role)})).filter(o=>o.s.n>0).sort((a,b)=>b.s.n-a.s.n);total=rel.length;
+ add({id:'you',t:'you',label:role,r:24,x:W/2,y:H/2},[]);
+ const top=rel.slice(0,34),tech={};top.forEach(o=>o.s.hits.forEach(k=>tech[k]=(tech[k]||0)+1));
+ Object.keys(tech).forEach(k=>queue.push([{id:'t:'+k,t:'tech',label:k,r:8+Math.min(tech[k],9)},['you']]));
+ top.forEach(o=>queue.push([{id:o.it.link,t:'ann',it:o.it,st:status(o.it.title+' '+o.it.text),r:6},o.s.hits.map(k=>'t:'+k)]));
+ buttons();cards(rel);
 }
-ev.onchange=draw;draw();
+function add(n,links){
+ const a=byId[links[0]]||{x:W/2,y:H/2};
+ n.x=n.x||a.x+(Math.random()-.5)*60;n.y=n.y||a.y+(Math.random()-.5)*60;n.vx=0;n.vy=0;n.born=performance.now();
+ nodes.push(n);byId[n.id]=n;links.forEach(l=>{if(byId[l])edges.push({a:n,b:byId[l],o:Math.random()})});
+ if(n.t==='ann')annShown++;
+}
+function step(now){
+ if(queue.length&&now-lastSpawn>95){lastSpawn=now;const q=queue.shift();add(q[0],q[1])}
+ for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2),f=Math.min(2600/d2,4);dx/=d;dy/=d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f}
+ edges.forEach(e=>{const L=e.b.t==='you'?185:70;let dx=e.b.x-e.a.x,dy=e.b.y-e.a.y,d=Math.sqrt(dx*dx+dy*dy)+.01,f=(d-L)*.02;dx/=d;dy/=d;e.a.vx+=dx*f;e.a.vy+=dy*f;e.b.vx-=dx*f;e.b.vy-=dy*f});
+ nodes.forEach(n=>{if(n.t==='you'){n.x=W/2;n.y=H/2;return}n.vx+=(W/2-n.x)*.0016;n.vy+=(H/2-n.y)*.0028;n.vx*=.84;n.vy*=.84;n.x+=n.vx;n.y+=n.vy;n.x=Math.max(20,Math.min(W-20,n.x));n.y=Math.max(46,Math.min(H-20,n.y))});
+}
+function color(n){return n.t==='ann'?COL[n.st[1]]:COL[n.t]}
+function draw(now){
+ x.clearRect(0,0,W,H);
+ x.lineWidth=1;edges.forEach(e=>{x.strokeStyle=e.b.t==='you'?'rgba(34,227,255,.35)':'rgba(168,85,247,.38)';x.shadowBlur=8;x.shadowColor='#a855f7';x.beginPath();x.moveTo(e.a.x,e.a.y);x.lineTo(e.b.x,e.b.y);x.stroke();
+  const t=((now/1600)+e.o)%1;x.fillStyle='#fff';x.shadowColor='#fff';x.beginPath();x.arc(e.a.x+(e.b.x-e.a.x)*t,e.a.y+(e.b.y-e.a.y)*t,1.6,0,7);x.fill()});
+ nodes.forEach(n=>{const k=Math.min(1,(now-n.born)/350),c=color(n),r=n.r*k*(n===hover?1.5:1);x.shadowBlur=n.t==='you'?40:20;x.shadowColor=c;x.fillStyle=c;x.beginPath();x.arc(n.x,n.y,r,0,7);x.fill();
+  if(n.t==='you'){x.strokeStyle='rgba(255,230,0,.5)';x.lineWidth=2;x.beginPath();x.arc(n.x,n.y,r+8+Math.sin(now/300)*3,0,7);x.stroke();x.lineWidth=1}});
+ x.shadowBlur=0;x.textAlign='center';
+ nodes.forEach(n=>{if(n.t==='tech'){x.font='700 11px Inter,system-ui,sans-serif';x.fillStyle='#d9f9ff';x.fillText(n.label.toUpperCase(),n.x,n.y-n.r-6)}
+  if(n.t==='you'){x.font='800 15px Inter,system-ui,sans-serif';x.fillStyle='#ffe600';x.fillText('YOU: '+n.label.toUpperCase(),n.x,n.y+n.r+26)}});
+ if(hover&&hover.t==='ann'){const s=hover.it.title.length>80?hover.it.title.slice(0,78)+'..':hover.it.title;x.font='600 13px Inter,system-ui,sans-serif';const w=x.measureText(s).width+16,px=Math.max(8,Math.min(W-w-8,hover.x-w/2));x.fillStyle='rgba(7,4,15,.92)';x.fillRect(px,hover.y-34,w,22);x.fillStyle='#fff';x.textAlign='left';x.fillText(s,px+8,hover.y-19)}
+ document.getElementById('hud').textContent=annShown+' / '+allN;
+ document.getElementById('hud2').textContent=total+' of '+allN+' announcements matter to you. Top '+Math.min(total,34)+' in the map.';
+}
+function tick(){const now=performance.now();step(now);draw(now)}
+function pick(e){const b=C.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;let best=null,bd=18*18;nodes.forEach(n=>{const d=(n.x-mx)**2+(n.y-my)**2;if(d<Math.max(bd,n.r*n.r)){bd=d;best=n}});return best}
+C.addEventListener('mousemove',e=>{hover=pick(e);C.style.cursor=hover?'pointer':'default'});
+C.addEventListener('click',e=>{const n=pick(e);const p=document.getElementById('panel');if(!n||n.t!=='ann'){p.style.display='none';return}
+ const st=document.getElementById('pst');st.textContent=n.st[0];st.className='tag '+n.st[1];document.getElementById('pdt').textContent=n.it.date;
+ document.getElementById('pt').textContent=n.it.title;document.getElementById('pp').textContent=n.it.text.slice(0,320);document.getElementById('pa').href=n.it.link;p.style.display='block'});
+function buttons(){const rb=document.getElementById('roles');rb.innerHTML='';Object.keys(ROLES).forEach(r=>{const b=document.createElement('button');b.textContent=r;if(r===role)b.className='on';b.onclick=()=>{role=r;build()};rb.appendChild(b)})}
+function cards(rel){const list=document.getElementById('list');list.innerHTML='';rel.forEach(({it,s})=>{const [st,cl]=status(it.title+' '+it.text);const d=document.createElement('div');d.className='card';
+ d.innerHTML='<span class="tag '+cl+'">'+st+'</span><span class="tag dt">'+it.date+'</span><h3></h3><div class="why"></div><p></p><a target="_blank" rel="noopener">Source</a>';
+ d.querySelector('h3').textContent=it.title;d.querySelector('.why').textContent='Matches your tech: '+s.hits.join(', ');d.querySelector('p').textContent=it.text;d.querySelector('a').href=it.link;list.appendChild(d)})}
+ev.onchange=build;window.addEventListener('resize',size);build();setInterval(tick,16);
 </script>
 </body>
 </html>

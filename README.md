@@ -2,6 +2,12 @@
 
 **Tell it what you do. See only what changed for you.**
 
+![Web app builder map](screenshots/role-0.png)
+
+![Security map](screenshots/role-4.png)
+
+Pick a role and a live neon graph builds itself: you in the centre, the tech you work with around you, and this week's real announcements attaching to it. Click any node for the details and the source.
+
 Built at the re:Invent 2026 Attendee Hackathon ("The Scramble"), December 3, 2026.
 
 ## What it is and the problem it solves
@@ -13,7 +19,7 @@ The demo runs on the real AWS What's New feed from this week: 100 announcements 
 ```
 Event feed -> AWS Lambda (collect) -> Amazon Bedrock (map + role scores) -> DynamoDB -> AWS Amplify (page)
 ```
-- `index.html` - the page: event picker, role picker, ranked cards, architecture flow.
+- `index.html` - the page: event picker, role picker, live relationship graph (canvas, no libraries), ranked cards, architecture flow.
 - `items.js` - this week's feed, collected and cleaned.
 - `lambda/handler.py` - the collector and Bedrock mapper. For every announcement it asks the model for: what was announced, the problem, the old solution, the new solution, availability, and a 0-10 relevance score plus a "why it matters" line for each role. Results go to DynamoDB so the page never waits on a model.
 
