@@ -35,3 +35,11 @@ Event feed -> AWS Lambda (collect) -> Amazon Bedrock (map + role scores) -> Dyna
 
 ## Run it
 Open `index.html` in a browser.
+
+---
+
+<img src="yuv-logo.png" width="44" alt="YUV.AI">
+
+**YUV.AI** - built by Yuval Avidani
+
+[yuv.ai](https://yuv.ai) | [GitHub](https://github.com/hoodini) | [LinkedIn](https://www.linkedin.com/in/yuval-avidani-87081474/) | [X](https://x.com/yuvalav) | [YouTube](https://youtube.com/@yuv-ai) | [Instagram](https://instagram.com/yuval_770) | [TikTok](https://www.tiktok.com/@yuval.ai) | [Facebook](https://facebook.com/yuval.avidani)
