@@ -138,7 +138,7 @@ function buttons(){const rb=document.getElementById('roles');rb.innerHTML='';Obj
 function cards(rel){const list=document.getElementById('list');list.innerHTML='';rel.forEach(({it,s})=>{const [st,cl]=status(it.title+' '+it.text);const d=document.createElement('div');d.className='card';
  d.innerHTML='<span class="tag '+cl+'">'+st+'</span><span class="tag dt">'+it.date+'</span><h3></h3><div class="why"></div><p></p><a target="_blank" rel="noopener">Source</a>';
  d.querySelector('h3').textContent=it.title;d.querySelector('.why').textContent='Matches your tech: '+s.hits.join(', ');d.querySelector('p').textContent=it.text;d.querySelector('a').href=it.link;list.appendChild(d)})}
-ev.onchange=build;window.addEventListener('resize',size);build();setInterval(tick,16);
+ev.onchange=build;window.addEventListener('resize',()=>{size();draw(performance.now())});build();setInterval(tick,16);
 </script>
 </body>
 </html>
