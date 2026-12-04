@@ -81,6 +81,7 @@ const ROLES={
  "Founder / CTO":["cost","pricing","savings","finops","free tier","generally available","risk"]
 };
 const COL={you:'#ffe600',tech:'#22e3ff',ga:'#39ff9c',pv:'#ffb020',an:'#ff3df0'};
+const NAME={amplify:'AWS Amplify',lambda:'AWS Lambda','api gateway':'Amazon API Gateway',cloudfront:'Amazon CloudFront',aurora:'Amazon Aurora',dynamodb:'Amazon DynamoDB',cognito:'Amazon Cognito',postgres:'PostgreSQL',appsync:'AWS AppSync','app runner':'AWS App Runner',fargate:'AWS Fargate',bedrock:'Amazon Bedrock',sagemaker:'Amazon SageMaker',nova:'Amazon Nova',kiro:'Kiro',agentcore:'Bedrock AgentCore','ops agent':'AWS Ops Agent',redshift:'Amazon Redshift',glue:'AWS Glue',athena:'Amazon Athena',emr:'Amazon EMR',kinesis:'Amazon Kinesis',opensearch:'Amazon OpenSearch',rds:'Amazon RDS','s3 tables':'Amazon S3 Tables',eks:'Amazon EKS',ecs:'Amazon ECS',ec2:'Amazon EC2',cloudformation:'AWS CloudFormation',cdk:'AWS CDK',cloudwatch:'Amazon CloudWatch',vpc:'Amazon VPC','cloud wan':'AWS Cloud WAN','systems manager':'AWS Systems Manager',graviton:'AWS Graviton',iam:'AWS IAM',guardduty:'Amazon GuardDuty','security hub':'AWS Security Hub',kms:'AWS KMS',waf:'AWS WAF',inspector:'Amazon Inspector'};
 let role=Object.keys(ROLES)[0];
 const hm=location.hash.match(/role=(\d)/);if(hm)role=Object.keys(ROLES)[+hm[1]]||role;
 const ev=document.getElementById('event');
@@ -122,7 +123,7 @@ function draw(now){
  nodes.forEach(n=>{const k=Math.min(1,(now-n.born)/350),c=color(n),r=n.r*k*(n===hover?1.5:1);x.shadowBlur=n.t==='you'?40:20;x.shadowColor=c;x.fillStyle=c;x.beginPath();x.arc(n.x,n.y,r,0,7);x.fill();
   if(n.t==='you'){x.strokeStyle='rgba(255,230,0,.5)';x.lineWidth=2;x.beginPath();x.arc(n.x,n.y,r+8+Math.sin(now/300)*3,0,7);x.stroke();x.lineWidth=1}});
  x.shadowBlur=0;x.textAlign='center';
- nodes.forEach(n=>{if(n.t==='tech'){x.font='700 11px Inter,system-ui,sans-serif';x.fillStyle='#d9f9ff';x.fillText(n.label.toUpperCase(),n.x,n.y-n.r-6)}
+ nodes.forEach(n=>{if(n.t==='tech'){x.font='700 11px Inter,system-ui,sans-serif';x.fillStyle='#d9f9ff';x.fillText((NAME[n.label]||n.label).toUpperCase(),n.x,n.y-n.r-6)}
   if(n.t==='you'){x.font='800 15px Inter,system-ui,sans-serif';x.fillStyle='#ffe600';x.fillText('YOU: '+n.label.toUpperCase(),n.x,n.y+n.r+26)}});
  if(hover&&hover.t==='ann'){const s=hover.it.title.length>80?hover.it.title.slice(0,78)+'..':hover.it.title;x.font='600 13px Inter,system-ui,sans-serif';const w=x.measureText(s).width+16,px=Math.max(8,Math.min(W-w-8,hover.x-w/2));x.fillStyle='rgba(7,4,15,.92)';x.fillRect(px,hover.y-34,w,22);x.fillStyle='#fff';x.textAlign='left';x.fillText(s,px+8,hover.y-19)}
  document.getElementById('hud').textContent=annShown+' / '+allN;
